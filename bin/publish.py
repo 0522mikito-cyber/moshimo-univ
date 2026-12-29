@@ -3,7 +3,7 @@
 トークンは書かない。環境のネットワークシークレットが通信時に付ける。動画は公開リポジトリのURLからInstagramが取りに来る。"""
 import json,os,subprocess,sys,time,datetime as dt
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from check import check,K
-A=os.environ.get('IG_BASE','https://graph.instagram.com/v25.0');Q=K+'/queue.json';JST=dt.timezone(dt.timedelta(hours=9));WAIT=float(os.environ.get('IG_WAIT','10'))
+A=os.environ.get('IG_BASE','https://graph.facebook.com/v27.0');Q=K+'/queue.json';JST=dt.timezone(dt.timedelta(hours=9));WAIT=float(os.environ.get('IG_WAIT','10'))
 def api(path,post=None):
     c=['curl','-sS','-m','60','-H','Authorization: Bearer placeholder',f'{A}/{path}']
     for k,v in (post or {}).items():c+=['--data-urlencode',f'{k}={v}']
@@ -27,10 +27,12 @@ def main():
     repo=q.get('repo') or sys.exit('queue.json に repo（owner/name）がない');sha=subprocess.run(['git','-C',K,'rev-parse','HEAD'],capture_output=True,text=True).stdout.strip()
     pre=subprocess.run(['git','-C',K,'rev-parse','--show-prefix'],capture_output=True,text=True).stdout.strip()
     urls=[f'https://raw.githubusercontent.com/{repo}/{sha}/{pre}out/{e}.mp4',f'https://cdn.jsdelivr.net/gh/{repo}@{sha}/{pre}out/{e}.mp4']
-    me=api('me?fields=user_id,username');print('アカウント: @'+me['username'])
-    if q.get('account') and q['account']!=me['username']:sys.exit('想定と違うアカウント: '+me['username'])
+    want=q.get('account') or sys.exit('queue.json に account（ユーザーネーム）がない')
+    acc=api('me/assigned_instagram_accounts?fields=id,username&limit=100').get('data',[])   # Unified login（システムユーザートークン）
+    me=next((a for a in acc if a.get('username')==want),None) or sys.exit(f'@{want} がトークンにつながっていない。見えるアカウント: '+str([a.get('username') for a in acc]))
+    print('アカウント: @'+me['username'])
     for u in urls:
-        try:c=api(me['user_id']+'/media',dict(media_type='REELS',video_url=u,caption=m['caption'],share_to_feed='true',is_ai_generated='true'))['id']
+        try:c=api(me['id']+'/media',dict(media_type='REELS',video_url=u,caption=m['caption'],share_to_feed='true',is_ai_generated='true'))['id']
         except RuntimeError as x:print('受付失敗',x);continue
         for _ in range(60):
             s=api(c+'?fields=status_code').get('status_code')
@@ -40,7 +42,7 @@ def main():
         if s=='FINISHED':break
     else:sys.exit('動画を受け付けてもらえなかった。投稿はしていない')
     q['pending']={'id':e,'date':today,'container':c};save(q)   # ここから先で落ちたら自動再投稿しない
-    r=api(me['user_id']+'/media_publish',dict(creation_id=c))
+    r=api(me['id']+'/media_publish',dict(creation_id=c))
     q.pop('pending');q['ready'].pop(0);q['posted'].append({'id':e,'date':today,'media_id':r['id']});save(q)
     try:print('投稿完了',api(r['id']+'?fields=permalink').get('permalink'))
     except RuntimeError:print('投稿完了',r['id'])
