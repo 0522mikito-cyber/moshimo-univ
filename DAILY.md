@@ -3,13 +3,16 @@
 
 1. `git pull`。`queue.json` の `stop` が true、または `pending` があれば何もせず報告する。
 2. `bin/setup.sh`（初回や新しい環境のとき）。
-3. `python3 bin/publish.py` で `ready` の先頭を投稿し、`queue.json` をコミット・push。
+3. `python3 bin/publish.py` で `ready` の先頭を投稿する。**成功でも失敗でも、直後に `queue.json` をコミット・push**（`pending` が残ると翌日の二重投稿を防げる）。
 4. 次の1本を作る（`ready` が3本以上あれば省略可）。
    - `ideas` の先頭を使う。残り5個を切ったら案を足す。過去回と題材・オチを被らせない。
    - `episodes/002_gakuwari` を見本に、`lines.json`（声）`scenes.py`（時間割）`ep.js`（3D）`audio.py`（音）`meta.json`（投稿文・出典）を書く。
    - `bin/build.sh ID voice` → 表示された読み仮名を全部確認。`preview` → 一覧画像を必ず見て、見切れ・文字被り・顔隠れを直す。`render` → 仕上がりも見る。
    - 合格したら `ready` に追加し、`out/ID.mp4` ごとコミット・push。
 5. 結果を日本語で短く報告する。失敗したら、投稿できたかどうかを最初に書く。
+
+- 認証エラー（code 190）なら鍵が切れている。投稿を試し続けず、Metaの画面でトークンを作り直して環境の鍵を入れ替えるよう利用者に頼む。
+- `python3 bin/publish.py --no-publish` は、動画をInstagramに渡すところまで試して公開しない。
 
 ## 台本の型（35〜55秒）
 1コマ目に「もしも◯◯だったら？」→ ルールか数字 → だんだん悪化（3〜4場面、各場面に笑い1つ）→ ひねり → 一言オチ → 視聴者への質問。常に数字を1つ画面に出す。お得回は最後に一覧表を出して保存を誘う。

@@ -1,5 +1,5 @@
 """Instagram公式APIでリールを1本投稿する。1日1本まで（日本時間）、二重投稿しない。
-  python3 bin/publish.py [--dry-run]
+  python3 bin/publish.py [--dry-run|--no-publish]
 トークンは書かない。環境のネットワークシークレットが通信時に付ける。動画は公開リポジトリのURLからInstagramが取りに来る。"""
 import json,os,subprocess,sys,time,datetime as dt
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from check import check,K
@@ -31,6 +31,14 @@ def main():
     acc=api('me/assigned_instagram_accounts?fields=id,username&limit=100').get('data',[])   # Unified login（システムユーザートークン）
     me=next((a for a in acc if a.get('username')==want),None) or sys.exit(f'@{want} がトークンにつながっていない。見えるアカウント: '+str([a.get('username') for a in acc]))
     print('アカウント: @'+me['username'])
+    # 記録（queue.json）が失われていても二重投稿しないよう、Instagram側の実際の投稿も見る
+    norm=lambda t:' '.join((t or '').split())
+    for p in api(me['id']+'/media?fields=id,caption,timestamp&limit=50').get('data',[]):
+        d=dt.datetime.strptime(p['timestamp'],'%Y-%m-%dT%H:%M:%S%z').astimezone(JST).date().isoformat()
+        if norm(p.get('caption'))==norm(m['caption']):
+            q['ready'].pop(0);q['posted'].append({'id':e,'date':d,'media_id':p['id']});save(q);sys.exit(f'{e} はすでにInstagramにある（{d}）。投稿済みに直した。まだ今日の投稿がなければ、もう一度実行する')
+        if d==today:print('今日はInstagramにすでに投稿がある');return
+    if '--no-publish' in sys.argv:print('公開しない試験')
     for u in urls:
         try:c=api(me['id']+'/media',dict(media_type='REELS',video_url=u,caption=m['caption'],share_to_feed='true',is_ai_generated='true'))['id']
         except RuntimeError as x:print('受付失敗',x);continue
@@ -41,6 +49,7 @@ def main():
         print('処理結果',s)
         if s=='FINISHED':break
     else:sys.exit('動画を受け付けてもらえなかった。投稿はしていない')
+    if '--no-publish' in sys.argv:print('試験OK。公開はしていない',c);return
     q['pending']={'id':e,'date':today,'container':c};save(q)   # ここから先で落ちたら自動再投稿しない
     r=api(me['id']+'/media_publish',dict(creation_id=c))
     q.pop('pending');q['ready'].pop(0);q['posted'].append({'id':e,'date':today,'media_id':r['id']});save(q)
