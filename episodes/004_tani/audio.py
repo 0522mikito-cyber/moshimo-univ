@@ -1,0 +1,30 @@
+exec(open('audio_base.py').read())
+c=lambda s,k:sc[s][0]+sc[s][2][k];E=lambda s:sc[s][1]
+music(0,E('rule'));music(A('sold',0),E('sold'),1);music(A('half',0),E('half'),2);music(A('warm',0),E('melt'),3);music(A('drop',0),c('drop','n7e')-.55,4,2)
+music(A('calc',0),E('calc'),-2);music(A('clas',0),c('clas','c10e'),0);music(A('out',0),tl['dur'],0)
+for s in sc:
+    if s!='hook':add(fx,A(s,-.12),whoosh(.4),.55)
+def cd(t,m=(72,76,79,84)):
+    for i,x in enumerate(m):add(fx,t+i*.08,ding(x),.08)
+def scan(t):add(fx,t,beep(1900,.09),.05)
+add(fx,0,thud(),.5);cd(.1,(76,72,79,84))
+add(fx,A('rule',1.05),thud(),.6);scan(c('rule','n2e')-.3)
+for i in range(10):add(fx,A('sold',.45+i*.13),slide(500+i*50,900+i*60,.12),.06)
+add(fx,c('sold','n3e')-.55,thud(),1.0);cd(c('sold','f3')-.15,(79,76))
+for i in range(10):add(fx,c('half','n4e')-1.75+i*.16+.1,thud(),.4);add(fx,c('half','n4e')-1.75+i*.16+.1,ding(76+i,12),.05)
+add(fx,c('half','g4')-.25,boing(130),.14)
+scan(A('warm',.2));scan(A('warm',.6));cd(c('warm','f5')-.15,(84,88))
+q=T(1.3);add(fx,A('melt',0),np.sin(2*np.pi*110*q)*np.minimum(1,(1.3-q)*8),.05)
+t0=c('melt','n6')+(c('melt','n6e')-c('melt','n6'))*.42
+add(fx,A('melt',.1),ding(91,3),.1);add(fx,t0,slide(700,120,.8),.13);add(fx,t0+.85,boing(150),.15)
+t1=c('drop','n7e')-.55
+add(fx,t1,hi(noise(.35,14)),.35)
+for i in range(9):add(fx,t1+.55+i*.05,thud(),.4)
+add(fx,c('drop','h7')-.05,thud(),.9)
+for i in range(3):add(fx,A('calc',c('calc','n8')-sc['calc'][0]+1.0+i*.55),pluck(72+i*3,.15,16),.16)
+k=c('calc','n9e')-1.45;add(fx,k+.1,thud(),1.0);cd(k+.15)
+for i in range(6):add(fx,A('clas',.3+i*.4),ding(88+i%3,12),.045)
+for i in range(3):add(fx,c('clas','h10')-.35+i*.13,pluck(60-i*2,.25,10),.12)
+cd(A('out',.1))
+for i in range(4):add(fx,A('out',1.9)+i*.22,pluck(76+i*2,.15,16),.1)
+exec(open('audio_mix.py').read())

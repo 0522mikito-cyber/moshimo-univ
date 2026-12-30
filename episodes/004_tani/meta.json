@@ -1,0 +1,26 @@
+{
+ "title": "もしも単位がコンビニで買えたら？",
+ "caption": "今日、何円分寝た？😴 コメントで教えて。\n国立大の授業料で計算すると、1単位は約17,000円、授業1回は約2,300円。\n眠い日に見返せるように保存しておいてね。\n\n※国立大の授業料の標準額（年535,800円）×4年÷124単位の概算。授業1回は2単位・90分・全15回の場合。入学料は含みません。金額は大学や学部で変わり、私立大は別の計算になります\n※コンビニのお話は想像です\n声：VOICEVOX:雀松朱司／VOICEVOX:玄野武宏／VOICEVOX:麒ヶ島宗麟／VOICEVOX:春日部つむぎ／VOICEVOX:白上虎太郎\n#大学生 #単位 #もしもシリーズ",
+ "facts": [
+  {
+   "claim": "国立大学の授業料 標準額 年535,800円（大学により異なる）",
+   "url": "https://eic.obunsha.co.jp/file/educational_info/2026/0818_1.pdf",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "卒業要件 4年以上・124単位以上",
+   "url": "https://www.mext.go.jp/content/20220623-mxt_koutou01-000023556_9.pdf",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "2単位の講義は90分授業を15週行う例",
+   "url": "https://www.kwansei.ac.jp/cms/kwansei_s_is/pdf/newstudents/単位制と授業時間外の学習について.pdf",
+   "checked": "2026-12-30"
+  },
+  {
+   "claim": "計算: 535,800×4÷124=約17,284円、×2÷15=約2,305円、÷90分×10分=約256円",
+   "url": "https://eic.obunsha.co.jp/file/educational_info/2026/0818_1.pdf",
+   "checked": "2026-12-30"
+  }
+ ]
+}
