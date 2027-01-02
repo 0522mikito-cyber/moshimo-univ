@@ -1,0 +1,11 @@
+{
+ "title": "もしも一人暮らしの部屋がしゃべったら？",
+ "caption": "あなたの部屋は、最初になんて言う？🏠 コメントで教えて。\n4つ合わせると、年 約7,000円の節約になる計算です。部屋に怒られる前に、保存しておいてね。\n\n※金額は資源エネルギー庁の試算をもとにした目安です。機種、使い方、料金、地域で変わります\n・暖房：外気温6℃、2.2kWのエアコンを1日9時間使い、21℃→20℃にした場合\n・冷蔵庫：周囲温度22℃で「強」→「中」にした場合。食品の傷みには注意してね\n・温水洗浄便座：使わないときにふたを閉めた場合\n・シャワー：40℃で1日1分短くした場合。4人家族で約10,030円の試算を4で割った1人分\n※寒い日や体調が悪い日は、無理をしないでください。お話は想像です\n声：VOICEVOX:雀松朱司／VOICEVOX:玄野武宏／VOICEVOX:麒ヶ島宗麟／VOICEVOX:黒沢冴白／VOICEVOX:春日部つむぎ／VOICEVOX:白上虎太郎\n#大学生 #一人暮らし #もしもシリーズ",
+ "facts": [
+  {"claim": "暖房を21℃から20℃（外気温6℃・2.2kW・9時間/日） 年53.08kWh 約1,650円", "url": "https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/airconditioning/index.html", "checked": "2027-01-02"},
+  {"claim": "冷蔵庫の設定を強から中（周囲温度22℃） 年61.72kWh 約1,910円", "url": "https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/kitchen/index.html", "checked": "2027-01-02"},
+  {"claim": "温水洗浄便座のふたを閉める 年29.23kWh 約910円（古い資料では34.90kWh）", "url": "https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/bathtoilet/index.html", "checked": "2027-01-02"},
+  {"claim": "40℃のシャワーを1日1分短縮 4人家族で年約10,030円。計算: ÷4=1人 約2,500円", "url": "https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/bathtoilet/index.html", "checked": "2027-01-02"},
+  {"claim": "計算: 1,650+1,910+910+2,500=6,970 → 約7,000円", "url": "https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/howto/", "checked": "2027-01-02"}
+ ]
+}
